@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharma-Link Maroua — Trouvez votre pharmacie en un clic</title>
+  <meta name="description" content="Pharma-Link Maroua connecte les habitants de l'Extrême-Nord avec les pharmacies locales. Recherchez vos médicaments, trouvez la pharmacie la plus proche." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #0a5c3f;
+      --green:      #0e7c56;
+      --green-mid:  #12a46f;
+      --green-light:#e6f7f1;
+      --accent:     #f59e0b;
+      --accent-bg:  #fffbeb;
+      --red:        #dc2626;
+      --text:       #111827;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --white:      #ffffff;
+      --bg:         #f8fafb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.06);
+    }
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      padding: .5rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: background .2s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--green-dark); }
+    .nav-mobile { display: none; font-size: 1.5rem; cursor: pointer; background: none; border: none; color: var(--green-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 60%, var(--green-mid) 100%);
+      color: var(--white);
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 600;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: .03em;
+    }
+    .hero h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p {
+      font-size: 1.05rem;
+      opacity: .9;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+    }
+    .search-box {
+      display: flex;
+      max-width: 560px;
+      margin: 0 auto 1rem;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+    .search-box button {
+      background: var(--accent);
+      border: none;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #000;
+      transition: background .2s;
+    }
+    .search-box button:hover { background: #d97706; }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Sora', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .hero-stat span { font-size: .85rem; opacity: .8; }
+
+    /* ── URGENCE BANNER ── */
+    .urgence-banner {
+      background: #fff3cd;
+      border-bottom: 2px solid var(--accent);
+      padding: .8rem 1.5rem;
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 500;
+      color: #7c5a00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+    }
+    .urgence-banner a { color: var(--green-dark); font-weight: 700; text-decoration: none; }
+
+    /* ── SEARCH RESULTS ── */
+    #search-results {
+      max-width: 900px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+      display: none;
+    }
+    .result-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .result-card h4 { font-weight: 600; margin-bottom: .2rem; }
+    .result-card p { font-size: .85rem; color: var(--muted); }
+    .result-tag {
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      margin-left: .5rem;
+    }
+    .result-tag.manque { background: #fee2e2; color: var(--red); }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 1.5rem; }
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: .5rem;
+    }
+    h2.section-title {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: .75rem;
+    }
+    .section-sub { color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; }
+
+    /* ── PHARMACIES ── */
+    #pharmacies { background: var(--white); }
+    .pharmacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .pharmacy-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: box-shadow .2s, transform .2s;
+      position: relative;
+    }
+    .pharmacy-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.1); transform: translateY(-2px); }
+    .pharmacy-card .status {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .2rem .6rem;
+      border-radius: 99px;
+    }
+    .status.open { background: #d1fae5; color: #065f46; }
+    .status.closed { background: #fee2e2; color: #991b1b; }
+    .pharmacy-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .3rem; padding-right: 4rem; }
+    .pharmacy-card .addr { font-size: .82rem; color: var(--muted); margin-bottom: .6rem; display: flex; align-items: center; gap: .3rem; }
+    .pharmacy-card .phone { font-size: .85rem; color: var(--green); font-weight: 600; margin-bottom: .8rem; }
+    .pharmacy-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+    .pharmacy-tag {
+      font-size: .72rem;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .pharmacy-actions { display: flex; gap: .5rem; }
+    .btn-sm {
+      flex: 1;
+      padding: .45rem .6rem;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      text-align: center;
+      transition: opacity .2s;
+    }
+    .btn-sm:hover { opacity: .85; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+
+    /* ── MAP ── */
+    #carte { background: var(--bg); }
+    .map-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 420px;
+      border: none;
+      display: block;
+    }
+
+    /* ── MÉDICAMENTS ── */
+    #medicaments { background: var(--white); }
+    .meds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .med-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      background: var(--bg);
+    }
+    .med-card .med-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+    .med-card h4 { font-weight: 700; font-size: .95rem; margin-bottom: .2rem; }
+    .med-card .med-cat { font-size: .75rem; color: var(--muted); margin-bottom: .4rem; }
+    .med-dispo {
+      font-size: .78rem;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .med-dispo.partiel { background: #fef3c7; color: #92400e; }
+
+    /* ── TARIFS ── */
+    #tarifs { background: var(--bg); }
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .tarif-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color .2s;
+    }
+    .tarif-card.recommended {
+      border-color: var(--green);
+      position: relative;
+    }
+    .tarif-card.recommended::before {
+      content: 'Recommandé';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-50%);
+      background: var(--green);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .2rem .8rem;
+      border-radius: 99px;
+    }
+    .tarif-name { font-weight: 700; font-size: 1rem; color: var(--muted); margin-bottom: .5rem; }
+    .tarif-price { font-family: 'Sora', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--text); }
+    .tarif-price sup { font-size: 1rem; vertical-align: super; }
+    .tarif-price span { font-size: .9rem; font-weight: 400; color: var(--muted); }
+    .tarif-desc { color: var(--muted); font-size: .85rem; margin: .8rem 0 1.5rem; }
+    .tarif-features { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+    .tarif-features li { font-size: .88rem; padding: .3rem 0; display: flex; align-items: center; gap: .5rem; }
+    .tarif-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .btn-full {
+      width: 100%;
+      padding: .75rem;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-full:hover { opacity: .88; }
+    .btn-full.green { background: var(--green); color: #fff; }
+    .btn-full.outline { background: transparent; border: 2px solid var(--green); color: var(--green); }
+
+    /* ── PAIEMENT ── */
+    #paiement { background: var(--white); }
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    .pay-badge {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .8rem 1.2rem;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .pay-badge .icon { font-size: 1.4rem; }
+    .pay-note { text-align: center; font-size: .85rem; color: var(--muted); max-width: 500px; margin: 0 auto; }
+    .mobile-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      margin: 2rem auto 0;
+    }
+    .step-card {
+      background: var(--green-light);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto .7rem;
+      font-size: .95rem;
+    }
+    .step-card h4 { font-size: .9rem; font-weight: 700; margin-bottom: .3rem; }
+    .step-card p { font-size: .82rem; color: var(--muted); }
+
+    /* ── TÉMOIGNAGES ── */
+    #temoignages { background: var(--bg); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: .6rem; }
+    .testi-text { font-size: .9rem; color: var(--text); margin-bottom: 1rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: .7rem; }
+    .testi-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .testi-name { font-weight: 700; font-size: .88rem; }
+    .testi-role { font-size: .78rem; color: var(--muted); }
+
+    /* ── CONSEILS SANTÉ ── */
+    #conseils { background: var(--white); }
+    .conseils-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .conseil-card {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 1.3rem;
+      border-left: 4px solid var(--green);
+    }
+    .conseil-icon { font-size: 1.6rem; margin-bottom: .5rem; }
+    .conseil-card h4 { font-weight: 700; font-size: .95rem; margin-bottom: .4rem; }
+    .conseil-card p { font-size: .85rem; color: var(--muted); }
+
+    /* ── INSCRIPTION / CONTACT ── */
+    #inscription { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: var(--white); }
+    #inscription .section-label { color: rgba(255,255,255,.7); }
+    #inscription h2 { color: #fff; }
+    #inscription .section-sub { color: rgba(255,255,255,.8); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media(max-width:700px){ .form-grid { grid-template-columns: 1fr; } }
+    .form-panel {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 16px;
+      padding: 1.8rem;
+      backdrop-filter: blur(8px);
+    }
+    .form-panel h3 { font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem; }
+    .form-group { margin-bottom: .9rem; }
+    .form-group label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .3rem; opacity: .9; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .6rem .9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.5); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group select option { color: var(--text); background: #fff; }
+    .form-submit {
+      width: 100%;
+      padding: .8rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: opacity .2s;
+      margin-top: .4rem;
+    }
+    .form-submit:hover { opacity: .88; }
+    .form-success {
+      display: none;
+      background: rgba(255,255,255,.15);
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: .8rem;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    /* ── CONTACT FLOTTANT ── */
+    .contact-bar {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .contact-bar a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+    }
+    .contact-bar a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,.7);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: .85rem;
+    }
+    footer strong { color: #fff; }
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; margin: 0 .5rem; }
+    footer a:hover { color: #fff; }
+
+    /* ── WA FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #25d366;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+      text-decoration: none;
+      z-index: 999;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ── AUTOCOMPLETE ── */
+    .search-wrapper {
+      position: relative;
+      max-width: 560px;
+      margin: 0 auto 1rem;
+    }
+    .search-wrapper .search-box {
+      max-width: 100%;
+      margin: 0;
+    }
+    .autocomplete-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.18);
+      z-index: 50;
+      overflow: hidden;
+      display: none;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .autocomplete-list.open { display: block; }
+    .autocomplete-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding: .75rem 1rem;
+      cursor: pointer;
+      border-bottom: 1px solid #f3f4f6;
+      transition: background .15s;
+      color: var(--text);
+      text-align: left;
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover, .autocomplete-item.active { background: var(--green-light); }
+    .autocomplete-item .ac-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .autocomplete-item .ac-name { font-weight: 600; font-size: .9rem; }
+    .autocomplete-item .ac-sub { font-size: .78rem; color: var(--muted); }
+    .autocomplete-item .ac-badge {
+      margin-left: auto;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .15rem .5rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .ac-badge.dispo { background: #d1fae5; color: #065f46; }
+    .ac-badge.partiel { background: #fef3c7; color: #92400e; }
+    .ac-badge.pharma { background: #dbeafe; color: #1e40af; }
+    .autocomplete-empty {
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    /* ── PAYMENT MODAL ── */
+    .pay-modal-content { text-align: left; }
+    .pay-method-list { display: flex; flex-direction: column; gap: .8rem; margin: 1rem 0; }
+    .pay-method-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .pay-method-item:hover { border-color: var(--green); background: var(--green-light); }
+    .pay-method-item.selected { border-color: var(--green); background: var(--green-light); }
+    .pay-method-item .pay-icon { font-size: 1.8rem; }
+    .pay-method-item .pay-info strong { display: block; font-size: .95rem; font-weight: 700; }
+    .pay-method-item .pay-info span { font-size: .8rem; color: var(--muted); }
+    .pay-method-item .pay-check { margin-left: auto; font-size: 1.2rem; display: none; }
+    .pay-method-item.selected .pay-check { display: block; color: var(--green); }
+    .pay-instructions {
+      display: none;
+      background: var(--green-light);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: .8rem;
+      font-size: .88rem;
+      line-height: 1.7;
+      border-left: 4px solid var(--green);
+    }
+    .pay-instructions.visible { display: block; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+    .modal .form-group label { color: var(--text); }
+    .modal .form-group input,
+    .modal .form-group select,
+    .modal .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .modal .form-group input::placeholder { color: var(--muted); }
+
+    /* ── RESPONSIVE NAV ── */
+    @media(max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile { display: block; }
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: var(--white);
+        z-index: 150;
+        padding: 2rem 1.5rem;
+        flex-direction: column;
+        gap: 1.5rem;
+        display: none;
+      }
+      .mobile-menu.open { display: flex; }
+      .mobile-menu a {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text);
+        text-decoration: none;
+        padding: .8rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .mobile-menu-close {
+        align-self: flex-end;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        margin-bottom: 1rem;
+      }
+    }
+    @media(max-width: 480px) {
+      .hero { padding: 3rem 1rem 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#pharmacies" onclick="closeMobileMenu()">🏥 Pharmacies</a>
+  <a href="#carte" onclick="closeMobileMenu()">📍 Carte</a>
+  <a href="#medicaments" onclick="closeMobileMenu()">💊 Médicaments</a>
+  <a href="#tarifs" onclick="closeMobileMenu()">💰 Tarifs</a>
+  <a href="#temoignages" onclick="closeMobileMenu()">⭐ Avis</a>
+  <a href="#inscription" onclick="closeMobileMenu()">📝 Inscription</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>⚕</span> Pharma-Link <span>Maroua</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#pharmacies">Pharmacies</a></li>
+    <li><a href="#carte">Carte</a></li>
+    <li><a href="#medicaments">Médicaments</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#inscription">Contact</a></li>
+  </ul>
+  <a href="#inscription" class="nav-cta">Rejoindre →</a>
+  <button class="nav-mobile" onclick="openMobileMenu()">☰</button>
+</nav>
+
+<!-- URGENCE BANNER -->
+<div class="urgence-banner">
+  🚨 <strong>Pharmacie de garde ce soir ?</strong> — Appelez le <a href="tel:+237699000000">+237 699 00 00 00</a> ou consultez la liste ci-dessous.
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🌍 Extrême-Nord Cameroun · Maroua</div>
+  <h1>Trouvez votre <em>médicament</em><br/>en un seul clic</h1>
+  <p>Pharma-Link connecte les habitants de Maroua avec les pharmacies locales — disponibilité en temps réel, géolocalisation, paiement mobile.</p>
+  <div class="search-wrapper">
+    <div class="search-box">
+      <input type="text" id="heroSearch" placeholder="Ex : Paracétamol, Amoxicilline, Coartem…"
+        oninput="onSearchInput()"
+        onkeydown="onSearchKey(event)"
+        autocomplete="off" />
+      <button onclick="doSearch()">🔍 Rechercher</button>
+    </div>
+    <div class="autocomplete-list" id="autocompleteList"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>12</strong><span>Pharmacies partenaires</span></div>
+    <div class="hero-stat"><strong>200+</strong><span>Médicaments référencés</span></div>
+    <div class="hero-stat"><strong>24h/7j</strong><span>Pharmacie de garde</span></div>
+  </div>
+</section>
+
+<!-- SEARCH RESULTS -->
+<div id="search-results"></div>
+
+<!-- PHARMACIES -->
+<section id="pharmacies">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-label">Annuaire</span>
+    <h2 class="section-title">Pharmacies partenaires à Maroua</h2>
+    <p class="section-sub">Toutes nos pharmacies sont vérifiées et référencées. Cliquez sur "Appeler" pour contacter directement ou "Itinéraire" pour vous y rendre.</p>
+    <div class="pharmacy-grid" id="pharmacyGrid"></div>
+  </div>
+</section>
+
+<!-- CARTE -->
+<section id="carte">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-label">Localisation</span>
+    <h2 class="section-title">Carte des pharmacies</h2>
+    <p class="section-sub">Retrouvez toutes les pharmacies partenaires sur la carte de Maroua.</p>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d31471.348!2d14.3192!3d10.5886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1spharmacie+Maroua+Cameroun!5e0!3m2!1sfr!2scm!4v1700000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- MÉDICAMENTS -->
+<section id="medicaments">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-label">Catalogue</span>
+    <h2 class="section-title">Médicaments fréquemment recherchés</h2>
+    <p class="section-sub">Vérifiez la disponibilité dans les pharmacies partenaires de Maroua.</p>
+    <div class="meds-grid" id="medsGrid"></div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <span class="section-label">Abonnements</span>
+    <h2 class="section-title">Tarifs pour les pharmacies</h2>
+    <p class="section-sub" style="margin:0 auto 2.5rem;">Rejoignez notre réseau et augmentez votre visibilité auprès de milliers de patients à Maroua.</p>
+    <div class="tarifs-grid">
+      <div class="tarif-card">
+        <div class="tarif-name">Essai Gratuit</div>
+        <div class="tarif-price">0 <sup>FCFA</sup><span>/mois</span></div>
+        <div class="tarif-desc">Découvrez Pharma-Link sans engagement pendant 30 jours.</div>
+        <ul class="tarif-features">
+          <li>Fiche pharmacie de base</li>
+          <li>Jusqu'à 20 médicaments listés</li>
+          <li>Profil visible sur la carte</li>
+          <li>Support par WhatsApp</li>
+        </ul>
+        <button class="btn-full outline" onclick="openModal('pharmacie')">Commencer gratuitement</button>
+      </div>
+      <div class="tarif-card recommended">
+        <div class="tarif-name">Standard</div>
+        <div class="tarif-price">5 000 <sup>FCFA</sup><span>/mois</span></div>
+        <div class="tarif-desc">Idéal pour les pharmacies souhaitant accroître leur clientèle.</div>
+        <ul class="tarif-features">
+          <li>Fiche complète + logo</li>
+          <li>Médicaments illimités</li>
+          <li>Mise en avant dans les recherches</li>
+          <li>Statistiques de visites</li>
+          <li>Support prioritaire</li>
+        </ul>
+        <button class="btn-full green" onclick="openModal('pharmacie')">Choisir Standard</button>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-name">Premium</div>
+        <div class="tarif-price">12 000 <sup>FCFA</sup><span>/mois</span></div>
+        <div class="tarif-desc">Pour les pharmacies voulant dominer leur zone de chalandise.</div>
+        <ul class="tarif-features">
+          <li>Tout Standard inclus</li>
+          <li>Badge "Pharmacie Certifiée"</li>
+          <li>Notifications aux patients proches</li>
+          <li>Prise de commande en ligne</li>
+          <li>Rapport mensuel détaillé</li>
+          <li>Gestionnaire dédié</li>
+        </ul>
+        <button class="btn-full green" onclick="openModal('pharmacie')">Choisir Premium</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIEMENT -->
+<section id="paiement">
+  <div style="max-width:1100px;margin:0 auto;text-align:center;">
+    <span class="section-label">Paiement Mobile</span>
+    <h2 class="section-title">Payez facilement avec votre téléphone</h2>
+    <p class="section-sub" style="margin:0 auto 2rem;">Nous acceptons tous les modes de paiement mobile disponibles à Maroua.</p>
+    <div class="payment-methods">
+      <div class="pay-badge" onclick="openPayModal('orange')" style="cursor:pointer;" title="Voir les instructions Orange Money"><span class="icon">🟠</span> Orange Money</div>
+      <div class="pay-badge" onclick="openPayModal('mtn')" style="cursor:pointer;" title="Voir les instructions MTN MoMo"><span class="icon">🟡</span> MTN Mobile Money</div>
+      <div class="pay-badge" onclick="openPayModal('express')" style="cursor:pointer;" title="Voir les instructions Express Union"><span class="icon">💙</span> Express Union</div>
+      <div class="pay-badge" onclick="openPayModal('especes')" style="cursor:pointer;" title="Paiement en espèces"><span class="icon">💵</span> Espèces</div>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">👆 Cliquez sur un mode de paiement pour voir les instructions</p>
+    <p class="pay-note">Abonnez-vous en 3 étapes simples depuis votre téléphone, sans vous déplacer.</p>
+    <div class="mobile-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Choisissez votre formule</h4>
+        <p>Sélectionnez l'offre qui correspond à votre pharmacie.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Payez par Mobile Money</h4>
+        <p>Transférez au numéro indiqué via Orange Money ou MTN.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Votre fiche est en ligne</h4>
+        <p>Sous 24h, votre pharmacie est visible sur Pharma-Link.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section id="temoignages">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-label">Avis clients</span>
+    <h2 class="section-title">Ce que disent nos utilisateurs</h2>
+    <p class="section-sub">Des patients et pharmaciens de Maroua qui font confiance à Pharma-Link.</p>
+    <div class="testi-grid" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- CONSEILS SANTÉ -->
+<section id="conseils">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-label">Santé &amp; Bien-être</span>
+    <h2 class="section-title">Conseils santé pour l'Extrême-Nord</h2>
+    <p class="section-sub">Informations adaptées aux réalités sanitaires de notre région.</p>
+    <div class="conseils-grid" id="conseilsGrid"></div>
+  </div>
+</section>
+
+<!-- INSCRIPTION -->
+<section id="inscription">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-label">Rejoignez-nous</span>
+    <h2 class="section-title">Inscription & Contact</h2>
+    <p class="section-sub">Pharmacie ? Rejoignez le réseau. Patient ? Créez votre compte.</p>
+    <div class="form-grid">
+      <!-- PHARMACIE -->
+      <div class="form-panel">
+        <h3>🏥 Inscrire ma pharmacie</h3>
+        <div class="form-group">
+          <label>Nom de la pharmacie *</label>
+          <input type="text" id="pNom" placeholder="Ex : Pharmacie Centrale" />
+        </div>
+        <div class="form-group">
+          <label>Responsable / Pharmacien *</label>
+          <input type="text" id="pResponsable" placeholder="Dr. Nom Prénom" />
+        </div>
+        <div class="form-group">
+          <label>Numéro de téléphone *</label>
+          <input type="tel" id="pTel" placeholder="+237 6XX XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label>Quartier / Localisation</label>
+          <input type="text" id="pQuartier" placeholder="Ex : Domayo, Pont Vert…" />
+        </div>
+        <div class="form-group">
+          <label>Formule souhaitée</label>
+          <select id="pFormule">
+            <option>Essai gratuit (30 jours)</option>
+            <option>Standard – 5 000 FCFA/mois</option>
+            <option>Premium – 12 000 FCFA/mois</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="submitForm('pharmacie')">Soumettre ma demande →</button>
+        <div class="form-success" id="success-pharmacie">✅ Demande reçue ! Nous vous contactons sous 24h via WhatsApp.</div>
+      </div>
+      <!-- PATIENT -->
+      <div class="form-panel">
+        <h3>👤 Créer mon compte patient</h3>
+        <div class="form-group">
+          <label>Prénom &amp; Nom *</label>
+          <input type="text" id="uNom" placeholder="Votre nom complet" />
+        </div>
+        <div class="form-group">
+          <label>Numéro de téléphone *</label>
+          <input type="tel" id="uTel" placeholder="+237 6XX XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label>Quartier de résidence</label>
+          <input type="text" id="uQuartier" placeholder="Ex : Dougoy, Kakataré…" />
+        </div>
+        <div class="form-group">
+          <label>Message ou besoin particulier</label>
+          <textarea id="uMessage" rows="3" placeholder="Ex : Je cherche régulièrement de l'insuline…"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm('patient')">Créer mon compte →</button>
+        <div class="form-success" id="success-patient">✅ Compte créé ! Vous recevrez une confirmation par SMS sous peu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <span>📞 Contactez-nous directement :</span>
+  <a href="tel:+237699000000">📱 +237 699 00 00 00</a>
+  <a href="https://wa.me/237699000000" target="_blank">💬 WhatsApp</a>
+  <a href="mailto:contact@pharmalink-maroua.cm">✉️ contact@pharmalink-maroua.cm</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Pharma-Link Maroua</strong> — Connecter les habitants de l'Extrême-Nord avec leurs pharmacies.</p>
+  <p style="margin-top:.5rem;">
+    <a href="#">Mentions légales</a>
+    <a href="#">Politique de confidentialité</a>
+    <a href="#inscription">Contact</a>
+  </p>
+  <p style="margin-top:.8rem;font-size:.78rem;">© 2024 Pharma-Link Maroua. Tous droits réservés.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/237699000000" class="wa-float" target="_blank" title="Contacter sur WhatsApp">💬</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <h3 id="modalTitle">Inscription Pharmacie</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const PHARMACIES = [
+  {
+    nom: "Pharmacie Centrale de Maroua",
+    quartier: "Centre-Ville, près du Grand Marché",
+    tel: "+237 222 291 234",
+    horaires: "Lun–Sam 7h30–20h | Dim 8h–13h",
+    open: true,
+    services: ["Garde nocturne", "Médicaments génériques", "Conseil pharmaceutique"],
+    maps: "https://maps.google.com/?q=Maroua+Cameroun"
+  },
+  {
+    nom: "Pharmacie du Progrès",
+    quartier: "Domayo",
+    tel: "+237 222 291 567",
+    horaires: "Lun–Ven 7h30–19h | Sam 8h–17h",
+    open: true,
+    services: ["Médicaments génériques", "Parapharmacie", "Prise de tension"],
+    maps: "https://maps.google.com/?q=Domayo+Maroua"
+  },
+  {
+    nom: "Pharmacie de la Paix",
+    quartier: "Pont Vert",
+    tel: "+237 222 291 890",
+    horaires: "Lun–Sam 7h–20h30",
+    open: true,
+    services: ["Vaccins", "Médicaments pédiatriques", "Livraison possible"],
+    maps: "https://maps.google.com/?q=Pont+Vert+Maroua"
+  },
+  {
+    nom: "Pharmacie Espoir",
+    quartier: "Dougoy",
+    tel: "+237 222 291 112",
+    horaires: "Lun–Sam 8h–19h",
+    open: false,
+    services: ["Médicaments génériques", "Matériel médical"],
+    maps: "https://maps.google.com/?q=Dougoy+Maroua"
+  },
+  {
+    nom: "Pharmacie Sainte Anne",
+    quartier: "Kakataré",
+    tel: "+237 222 292 333",
+    horaires: "Lun–Dim 7h–21h",
+    open: true,
+    services: ["Garde nocturne", "Produits vétérinaires", "Conseil nutrition"],
+    maps: "https://maps.google.com/?q=Kakataré+Maroua"
+  },
+  {
+    nom: "Pharmacie de la Croix Bleue",
+    quartier: "Bac Mayo Tsanaga",
+    tel: "+237 222 292 555",
+    horaires: "Lun–Sam 7h30–20h",
+    open: true,
+    services: ["Médicaments antipaludéens", "Test rapide paludisme", "Contraceptifs"],
+    maps: "https://maps.google.com/?q=Maroua+Cameroun"
+  }
+];
+
+const MEDICAMENTS = [
+  { icon: "💊", nom: "Paracétamol 500mg", cat: "Analgésique / Antipyrétique", dispo: "Disponible", partiel: false },
+  { icon: "🌿", nom: "Coartem (Artéméther)", cat: "Antipaludéen", dispo: "Disponible", partiel: false },
+  { icon: "💉", nom: "Amoxicilline 500mg", cat: "Antibiotique", dispo: "Disponible partiel", partiel: true },
+  { icon: "🩺", nom: "Metformine 850mg", cat: "Antidiabétique", dispo: "Disponible", partiel: false },
+  { icon: "❤️", nom: "Amlodipine 5mg", cat: "Antihypertenseur", dispo: "Disponible", partiel: false },
+  { icon: "💧", nom: "SRO (Sel de Réhydratation)", cat: "Réhydratation orale", dispo: "Disponible", partiel: false },
+  { icon: "🧴", nom: "Ibuprofen 400mg", cat: "Anti-inflammatoire", dispo: "Disponible partiel", partiel: true },
+  { icon: "🛡️", nom: "Mebendazole 100mg", cat: "Antiparasitaire", dispo: "Disponible", partiel: false },
+];
+
+const TEMOIGNAGES = [
+  {
+    texte: "Grâce à Pharma-Link, j'ai trouvé de l'insuline en moins de 10 minutes sans traverser toute la ville. Excellent service !",
+    nom: "Mme Fatima A.",
+    role: "Patiente, Domayo",
+    stars: 5
+  },
+  {
+    texte: "Depuis que nous sommes sur Pharma-Link, nous recevons 30% de nouveaux clients par semaine. L'inscription était très simple.",
+    nom: "Dr. Ibrahim K.",
+    role: "Pharmacien, Centre-Ville",
+    stars: 5
+  },
+  {
+    texte: "Très pratique pour savoir quelle pharmacie est ouverte la nuit sans appeler partout. Je recommande vivement.",
+    nom: "M. Oumarou B.",
+    role: "Patient, Kakataré",
+    stars: 4
+  },
+  {
+    texte: "Le paiement via Orange Money est très pratique. L'équipe est réactive et professionnelle.",
+    nom: "Dr. Aïssatou M.",
+    role: "Pharmacienne, Pont Vert",
+    stars: 5
+  },
+  {
+    texte: "Application simple, en français, adaptée à notre réalité locale. Enfin une solution faite pour nous !",
+    nom: "M. Hassan N.",
+    role: "Patient, Dougoy",
+    stars: 5
+  },
+  {
+    texte: "J'ai pu vérifier la disponibilité du Coartem avant de me déplacer. Un gain de temps précieux avec mes enfants.",
+    nom: "Mme Mariama T.",
+    role: "Mère de famille, Bac Mayo",
+    stars: 4
+  }
+];
+
+const CONSEILS = [
+  {
+    icon: "🦟",
+    titre: "Prévention du paludisme",
+    texte: "Utilisez une moustiquaire imprégnée chaque nuit. En cas de fièvre, consultez rapidement et demandez un test rapide dans votre pharmacie partenaire."
+  },
+  {
+    icon: "💧",
+    titre: "Eau et hygiène",
+    texte: "Buvez uniquement de l'eau bouillie ou filtrée. Les sachets SRO disponibles en pharmacie traitent rapidement la déshydratation des enfants."
+  },
+  {
+    icon: "🤱",
+    titre: "Santé maternelle",
+    texte: "Les suppléments en fer et acide folique sont essentiels pendant la grossesse. Demandez conseil à votre pharmacien dès le premier trimestre."
+  },
+  {
+    icon: "💊",
+    titre: "Médicaments génériques",
+    texte: "Les génériques ont la même efficacité que les marques à moindre coût. N'hésitez pas à les demander — nos pharmacies partenaires les ont en stock."
+  },
+  {
+    icon: "🩺",
+    titre: "Hypertension & Diabète",
+    texte: "La prise régulière de vos médicaments est indispensable. Plusieurs pharmacies Pharma-Link proposent la mesure gratuite de la tension et de la glycémie."
+  },
+  {
+    icon: "🧒",
+    titre: "Santé de l'enfant",
+    texte: "Respectez le calendrier vaccinal national. Les vitamines A et les antiparasitaires pour enfants sont disponibles dans toutes nos pharmacies partenaires."
+  }
+];
+
+// ── RENDER ──
+function renderPharmacies(list) {
+  const grid = document.getElementById('pharmacyGrid');
+  grid.innerHTML = list.map(p => `
+    <div class="pharmacy-card">
+      <span class="status ${p.open ? 'open' : 'closed'}">${p.open ? '🟢 Ouvert' : '🔴 Fermé'}</span>
+      <h3>${p.nom}</h3>
+      <div class="addr">📍 ${p.quartier}</div>
+      <div class="phone">📞 ${p.tel}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:.7rem;">🕐 ${p.horaires}</div>
+      <div class="pharmacy-tags">${p.services.map(s => `<span class="pharmacy-tag">${s}</span>`).join('')}</div>
+      <div class="pharmacy-actions">
+        <a href="tel:${p.tel.replace(/\s/g,'')}" class="btn-sm btn-green">📞 Appeler</a>
+        <a href="${p.maps}" target="_blank" class="btn-sm btn-outline">📍 Itinéraire</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMeds() {
+  document.getElementById('medsGrid').innerHTML = MEDICAMENTS.map(m => `
+    <div class="med-card">
+      <div class="med-icon">${m.icon}</div>
+      <h4>${m.nom}</h4>
+      <div class="med-cat">${m.cat}</div>
+      <span class="med-dispo ${m.partiel ? 'partiel' : ''}">${m.dispo}</span>
+    </div>
+  `).join('');
+}
+
+function renderTestimonials() {
+  document.getElementById('testiGrid').innerHTML = TEMOIGNAGES.map(t => `
+    <div class="testi-card">
+      <div class="stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+      <div class="testi-text">"${t.texte}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">👤</div>
+        <div>
+          <div class="testi-name">${t.nom}</div>
+          <div class="testi-role">${t.role}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderConseils() {
+  document.getElementById('conseilsGrid').innerHTML = CONSEILS.map(c => `
+    <div class="conseil-card">
+      <div class="conseil-icon">${c.icon}</div>
+      <h4>${c.titre}</h4>
+      <p>${c.texte}</p>
+    </div>
+  `).join('');
+}
+
+// ── AUTOCOMPLETE ──
+let acIndex = -1;
+
+function onSearchInput() {
+  const q = document.getElementById('heroSearch').value.trim().toLowerCase();
+  const list = document.getElementById('autocompleteList');
+  acIndex = -1;
+
+  if (q.length < 1) { list.classList.remove('open'); list.innerHTML = ''; return; }
+
+  const medMatches = MEDICAMENTS.filter(m =>
+    m.nom.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q)
+  ).slice(0, 5);
+
+  const pharmaMatches = PHARMACIES.filter(p =>
+    p.nom.toLowerCase().includes(q) || p.quartier.toLowerCase().includes(q) ||
+    p.services.some(s => s.toLowerCase().includes(q))
+  ).slice(0, 3);
+
+  if (medMatches.length === 0 && pharmaMatches.length === 0) {
+    list.innerHTML = `<div class="autocomplete-empty">Aucun résultat pour "<strong>${q}</strong>"<br/><small>Essayez : Paracétamol, Coartem, Amoxicilline…</small></div>`;
+    list.classList.add('open');
+    return;
+  }
+
+  let html = '';
+  if (medMatches.length > 0) {
+    html += `<div style="padding:.4rem 1rem;font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;background:#f9fafb;">💊 Médicaments</div>`;
+    medMatches.forEach((m, i) => {
+      html += `<div class="autocomplete-item" onclick="selectAC('${m.nom}')">
+        <span class="ac-icon">${m.icon}</span>
+        <div><div class="ac-name">${highlight(m.nom, q)}</div><div class="ac-sub">${m.cat}</div></div>
+        <span class="ac-badge ${m.partiel ? 'partiel' : 'dispo'}">${m.dispo}</span>
+      </div>`;
+    });
+  }
+  if (pharmaMatches.length > 0) {
+    html += `<div style="padding:.4rem 1rem;font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;background:#f9fafb;">🏥 Pharmacies</div>`;
+    pharmaMatches.forEach(p => {
+      html += `<div class="autocomplete-item" onclick="selectAC('${p.nom}')">
+        <span class="ac-icon">🏥</span>
+        <div><div class="ac-name">${highlight(p.nom, q)}</div><div class="ac-sub">${p.quartier} · ${p.open ? 'Ouvert' : 'Fermé'}</div></div>
+        <span class="ac-badge pharma">${p.open ? '🟢' : '🔴'}</span>
+      </div>`;
+    });
+  }
+
+  list.innerHTML = html;
+  list.classList.add('open');
+}
+
+function highlight(text, q) {
+  const re = new RegExp(`(${q})`, 'gi');
+  return text.replace(re, '<strong style="color:var(--green)">$1</strong>');
+}
+
+function selectAC(name) {
+  document.getElementById('heroSearch').value = name;
+  document.getElementById('autocompleteList').classList.remove('open');
+  doSearch();
+}
+
+function onSearchKey(e) {
+  const list = document.getElementById('autocompleteList');
+  const items = list.querySelectorAll('.autocomplete-item');
+  if (e.key === 'ArrowDown') {
+    acIndex = Math.min(acIndex + 1, items.length - 1);
+    items.forEach((el, i) => el.classList.toggle('active', i === acIndex));
+    e.preventDefault();
+  } else if (e.key === 'ArrowUp') {
+    acIndex = Math.max(acIndex - 1, 0);
+    items.forEach((el, i) => el.classList.toggle('active', i === acIndex));
+    e.preventDefault();
+  } else if (e.key === 'Enter') {
+    if (acIndex >= 0 && items[acIndex]) {
+      items[acIndex].click();
+    } else {
+      doSearch();
+      list.classList.remove('open');
+    }
+  } else if (e.key === 'Escape') {
+    list.classList.remove('open');
+  }
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-wrapper')) {
+    document.getElementById('autocompleteList').classList.remove('open');
+  }
+});
+
+// ── SEARCH ──
+function doSearch() {
+  const q = document.getElementById('heroSearch').value.trim().toLowerCase();
+  const container = document.getElementById('search-results');
+  document.getElementById('autocompleteList').classList.remove('open');
+  if (!q) { container.style.display = 'none'; return; }
+
+  const medMatches = MEDICAMENTS.filter(m => m.nom.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q));
+  const pharmaMatches = PHARMACIES.filter(p =>
+    p.nom.toLowerCase().includes(q) ||
+    p.services.some(s => s.toLowerCase().includes(q)) ||
+    p.quartier.toLowerCase().includes(q)
+  );
+
+  let html = `<h3 style="font-weight:700;margin-bottom:1rem;font-family:'Sora',sans-serif;">Résultats pour "<em style="color:var(--green)">${q}</em>"</h3>`;
+
+  if (medMatches.length === 0 && pharmaMatches.length === 0) {
+    html += `<div class="result-card"><div><h4>Aucun résultat trouvé</h4><p>Essayez un autre nom. Contactez-nous sur <a href="https://wa.me/237699000000" style="color:var(--green)">WhatsApp</a> si vous cherchez un médicament spécifique.</p></div></div>`;
+  }
+
+  medMatches.forEach(m => {
+    html += `<div class="result-card">
+      <div>
+        <h4>${m.icon} ${m.nom} <span class="result-tag ${m.partiel ? 'manque' : ''}">${m.dispo}</span></h4>
+        <p>${m.cat}</p>
+      </div>
+      <a href="#pharmacies" class="btn-sm btn-green" style="white-space:nowrap;">Voir pharmacies</a>
+    </div>`;
+  });
+
+  pharmaMatches.forEach(p => {
+    html += `<div class="result-card">
+      <div>
+        <h4>🏥 ${p.nom} <span class="result-tag ${p.open ? '' : 'manque'}">${p.open ? 'Ouvert' : 'Fermé'}</span></h4>
+        <p>${p.quartier} — ${p.tel}</p>
+      </div>
+      <a href="tel:${p.tel.replace(/\s/g,'')}" class="btn-sm btn-green" style="white-space:nowrap;">📞 Appeler</a>
+    </div>`;
+  });
+
+  container.innerHTML = html;
+  container.style.display = 'block';
+  container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── PAYMENT MODAL ──
+const PAY_INFO = {
+  orange: {
+    title: '🟠 Payer par Orange Money',
+    steps: `<strong>Numéro Orange Money :</strong> +237 699 00 00 00<br/><br/>
+    <strong>Étapes :</strong><br/>
+    1. Composez <code>#150#</code> sur votre téléphone<br/>
+    2. Sélectionnez <strong>"Transfert d'argent"</strong><br/>
+    3. Entrez le numéro <strong>699 00 00 00</strong><br/>
+    4. Saisissez le montant de votre abonnement<br/>
+    5. Confirmez avec votre PIN Orange Money<br/>
+    6. Envoyez la capture du reçu sur WhatsApp : <a href="https://wa.me/237699000000" style="color:var(--green);font-weight:700">+237 699 00 00 00</a>`
+  },
+  mtn: {
+    title: '🟡 Payer par MTN Mobile Money',
+    steps: `<strong>Numéro MTN MoMo :</strong> +237 677 00 00 00<br/><br/>
+    <strong>Étapes :</strong><br/>
+    1. Composez <code>*126#</code> sur votre téléphone MTN<br/>
+    2. Choisissez <strong>"Envoyer de l'argent"</strong><br/>
+    3. Entrez le numéro <strong>677 00 00 00</strong><br/>
+    4. Saisissez le montant de votre abonnement<br/>
+    5. Validez avec votre PIN MoMo<br/>
+    6. Envoyez la capture du reçu sur WhatsApp : <a href="https://wa.me/237699000000" style="color:var(--green);font-weight:700">+237 699 00 00 00</a>`
+  },
+  express: {
+    title: '💙 Payer par Express Union',
+    steps: `<strong>Agence Express Union Maroua :</strong><br/>
+    Quartier Centre-Ville (près du marché)<br/><br/>
+    <strong>Procédure :</strong><br/>
+    1. Rendez-vous à l'agence Express Union la plus proche<br/>
+    2. Effectuez un transfert au nom de <strong>Pharma-Link Maroua</strong><br/>
+    3. Montant : selon votre formule choisie<br/>
+    4. Conservez le reçu et envoyez-le photo sur WhatsApp : <a href="https://wa.me/237699000000" style="color:var(--green);font-weight:700">+237 699 00 00 00</a>`
+  },
+  especes: {
+    title: '💵 Paiement en Espèces',
+    steps: `Vous pouvez payer en espèces directement auprès de notre équipe à Maroua.<br/><br/>
+    <strong>Prendre rendez-vous :</strong><br/>
+    Appelez ou WhatsApp : <a href="https://wa.me/237699000000" style="color:var(--green);font-weight:700">+237 699 00 00 00</a><br/><br/>
+    <strong>Horaires de disponibilité :</strong><br/>
+    Lundi – Vendredi : 8h00 – 18h00<br/>
+    Samedi : 9h00 – 14h00<br/><br/>
+    Un reçu officiel vous sera remis à la suite du paiement.`
+  }
+};
+
+function openPayModal(method) {
+  const info = PAY_INFO[method];
+  document.getElementById('modalTitle').textContent = info.title;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="pay-modal-content">
+      <div style="background:var(--green-light);border-radius:10px;padding:1rem;font-size:.88rem;line-height:1.9;border-left:4px solid var(--green);">
+        ${info.steps}
+      </div>
+      <p style="margin-top:1rem;font-size:.8rem;color:var(--muted);">
+        ✅ Votre pharmacie sera activée sous <strong>24h</strong> après réception du paiement.
+      </p>
+      <a href="https://wa.me/237699000000" target="_blank" class="btn-full green" style="display:block;padding:.8rem;margin-top:1rem;text-align:center;text-decoration:none;border-radius:10px;font-weight:700;background:var(--green);color:#fff;">
+        💬 Confirmer par WhatsApp
+      </a>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+// ── FORMS ──
+function submitForm(type) {
+  const successEl = document.getElementById('success-' + type);
+  successEl.style.display = 'block';
+  setTimeout(() => successEl.style.display = 'none', 6000);
+}
+
+// ── MODAL ──
+function openModal(type) {
+  document.getElementById('modalTitle').textContent =
+    type === 'pharmacie' ? 'Inscrire ma pharmacie' : 'Créer mon compte';
+  document.getElementById('modalBody').innerHTML = '';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// ── MOBILE MENU ──
+function openMobileMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ── EXPOSE TOUTES LES FONCTIONS AU SCOPE GLOBAL (fix onclick) ──
+window.openPayModal     = openPayModal;
+window.openModal        = openModal;
+window.closeModal       = closeModal;
+window.closeModalDirect = closeModalDirect;
+window.doSearch         = doSearch;
+window.onSearchInput    = onSearchInput;
+window.onSearchKey      = onSearchKey;
+window.selectAC         = selectAC;
+window.submitForm       = submitForm;
+window.openMobileMenu   = openMobileMenu;
+window.closeMobileMenu  = closeMobileMenu;
+
+// ── INIT ──
+renderPharmacies(PHARMACIES);
+renderMeds();
+renderTestimonials();
+renderConseils();
+</script>
+</body>
+</html>
